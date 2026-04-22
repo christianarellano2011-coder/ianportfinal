@@ -1,0 +1,1086 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IAN — Christian Argie G. Arellano · Educational Portfolio</title>
+<meta name="description" content="IAN — interactive educational portfolio of Christian Argie G. Arellano: skills, videos, story, security quiz, friends and contact." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Soft aesthetic palette — lavender, peach, mint & deep plum */
+    --bg:#1a1330;
+    --bg-2:#241a47;
+    --panel:rgba(40,28,76,0.72);
+    --panel-2:rgba(58,42,102,0.58);
+    --border:rgba(232,213,255,0.12);
+    --border-strong:rgba(232,213,255,0.32);
+    --text:#f6efff;
+    --muted:#c5b8e0;
+    --cyan:#7dd3fc;          /* soft sky */
+    --cyan-2:#a5b4fc;        /* periwinkle */
+    --magenta:#f0abfc;       /* soft pink */
+    --violet:#c4b5fd;        /* lavender */
+    --gold:#fde68a;          /* warm cream gold */
+    --peach:#fdba74;         /* warm peach */
+    --mint:#6ee7b7;          /* fresh mint */
+    --good:#86efac;
+    --bad:#fda4af;
+    --accent:#f9a8d4;        /* blush accent */
+    --shadow-cyan:0 0 0 1px rgba(196,181,253,.32), 0 0 28px rgba(196,181,253,.22);
+    --shadow-card:0 28px 60px -28px rgba(40,16,80,.65), 0 0 0 1px var(--border);
+    --rad:18px;
+    --ease-out:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 700px at 85% -10%, rgba(240,171,252,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 25%, rgba(125,211,252,.16), transparent 60%),
+      radial-gradient(1000px 800px at 50% 120%, rgba(253,186,116,.14), transparent 60%),
+      radial-gradient(700px 500px at 30% 60%, rgba(110,231,183,.10), transparent 60%),
+      linear-gradient(180deg,#1a1030 0%,#241844 100%);
+    min-height:100vh; overflow-x:hidden;
+  }
+  .stars,.stars::after{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff 99%, transparent 100%),
+      radial-gradient(1px 1px at 78% 42%, #cfe6ff 99%, transparent 100%),
+      radial-gradient(1px 1px at 35% 80%, #fff 99%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 62% 12%, #ffe9a8 99%, transparent 100%),
+      radial-gradient(1px 1px at 92% 88%, #fff 99%, transparent 100%),
+      radial-gradient(1px 1px at 5% 65%, #b6d8ff 99%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 48% 50%, #fff 99%, transparent 100%);
+    background-size: 100% 100%;
+    animation: twinkle 6s ease-in-out infinite alternate;
+    opacity:.7;
+  }
+  .stars::after{content:""; transform:translate(120px,80px) scale(1.2); opacity:.5; animation-duration:9s}
+  @keyframes twinkle{from{opacity:.35}to{opacity:.85}}
+
+  /* ============ ANIMATED BACKGROUND LAYERS ============ */
+  .bg-fx{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+  /* Aurora drifting blobs */
+  .aurora{position:absolute; inset:-20%; filter:blur(80px); opacity:.55; mix-blend-mode:screen}
+  .aurora span{position:absolute; display:block; width:46vmax; height:46vmax; border-radius:50%;}
+  .aurora .a1{background:radial-gradient(circle, rgba(125,211,252,.55), transparent 60%); top:-10%; left:-10%; animation:auroraA 22s ease-in-out infinite alternate}
+  .aurora .a2{background:radial-gradient(circle, rgba(240,171,252,.55), transparent 60%); top:30%; right:-15%; animation:auroraB 26s ease-in-out infinite alternate}
+  .aurora .a3{background:radial-gradient(circle, rgba(253,186,116,.45), transparent 60%); bottom:-15%; left:20%; animation:auroraC 28s ease-in-out infinite alternate}
+  .aurora .a4{background:radial-gradient(circle, rgba(110,231,183,.40), transparent 60%); top:10%; left:40%; animation:auroraD 30s ease-in-out infinite alternate}
+  @keyframes auroraA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8vw,6vh) scale(1.15)}}
+  @keyframes auroraB{0%{transform:translate(0,0) scale(1.1)}100%{transform:translate(-10vw,4vh) scale(.95)}}
+  @keyframes auroraC{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6vw,-8vh) scale(1.12)}}
+  @keyframes auroraD{0%{transform:translate(0,0) scale(.9)}100%{transform:translate(-6vw,-4vh) scale(1.08)}}
+
+  /* Parallax grid */
+  .bg-grid{position:absolute; inset:-2px;
+    background-image:
+      linear-gradient(rgba(196,181,253,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,181,253,.07) 1px, transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 40%, transparent 80%);
+            mask-image: radial-gradient(ellipse at 50% 40%, #000 40%, transparent 80%);
+    animation: gridDrift 40s linear infinite;
+  }
+  @keyframes gridDrift{from{background-position:0 0, 0 0}to{background-position:600px 600px, 600px 600px}}
+
+  /* Floating orbs */
+  .orbs{position:absolute; inset:0}
+  .orbs i{position:absolute; bottom:-10vh; width:10px; height:10px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #fff, rgba(125,211,252,.6) 60%, transparent 70%);
+    box-shadow:0 0 12px rgba(240,171,252,.6);
+    opacity:.0; animation: orbRise linear infinite;
+  }
+  @keyframes orbRise{
+    0%{transform:translateY(0) translateX(0) scale(.6); opacity:0}
+    10%{opacity:.9}
+    90%{opacity:.9}
+    100%{transform:translateY(-115vh) translateX(40px) scale(1); opacity:0}
+  }
+
+  /* Shooting stars */
+  .shooting{position:absolute; inset:0; overflow:hidden}
+  .shooting i{position:absolute; top:-10px; left:50%; width:2px; height:80px;
+    background:linear-gradient(180deg, rgba(255,255,255,0), #fff);
+    filter:drop-shadow(0 0 6px #a5b4fc);
+    opacity:0; animation: shoot 6s linear infinite;
+  }
+  @keyframes shoot{
+    0%{transform:translate(0,0) rotate(20deg); opacity:0}
+    5%{opacity:1}
+    40%{opacity:1}
+    60%{transform:translate(60vw,60vh) rotate(20deg); opacity:0}
+    100%{opacity:0}
+  }
+
+  /* Subtle film grain */
+  .grain{position:absolute; inset:0; opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .aurora span,.bg-grid,.orbs i,.shooting i{animation:none !important}
+  }
+  h1,h2,h3,.brand{font-family:'Orbitron',sans-serif; letter-spacing:.04em}
+  .neon{
+    background:linear-gradient(120deg,#7dd3fc 0%,#f0abfc 45%,#fdba74 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 28px rgba(240,171,252,.35);
+  }
+  .container{max-width:1200px; margin:0 auto; padding:0 24px; position:relative; z-index:2}
+  /* ============ GLOBAL ANIMATION UTILITIES ============ */
+  @keyframes fadeInUp{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+  @keyframes fadeIn2{from{opacity:0} to{opacity:1}}
+  @keyframes scaleIn{from{opacity:0; transform:scale(.96)} to{opacity:1; transform:scale(1)}}
+  @keyframes slideInRight{from{opacity:0; transform:translateX(24px)} to{opacity:1; transform:none}}
+  @keyframes slideInLeft{from{opacity:0; transform:translateX(-24px)} to{opacity:1; transform:none}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  @keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.0)} 50%{box-shadow:0 0 24px 2px rgba(125,211,252,.45)}}
+  @keyframes floatY{0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)}}
+  .anim-fade-up{animation:fadeInUp .6s var(--ease-out) both}
+  .anim-fade{animation:fadeIn2 .5s ease both}
+  .anim-scale{animation:scaleIn .45s var(--ease-out) both}
+  .anim-slide-r{animation:slideInRight .55s var(--ease-out) both}
+  .anim-slide-l{animation:slideInLeft .55s var(--ease-out) both}
+  .delay-1{animation-delay:.08s} .delay-2{animation-delay:.16s} .delay-3{animation-delay:.24s} .delay-4{animation-delay:.32s} .delay-5{animation-delay:.4s}
+  .hover-lift{transition:transform .25s var(--ease-out), box-shadow .25s var(--ease-out)}
+  .hover-lift:hover{transform:translateY(-3px); box-shadow:0 18px 40px -18px rgba(79,70,229,.5)}
+  .hover-glow{transition:box-shadow .3s ease, border-color .3s ease}
+  .hover-glow:hover{box-shadow:0 0 0 1px rgba(125,211,252,.5), 0 0 22px rgba(125,211,252,.32)}
+  .story-link{position:relative; display:inline-block}
+  .story-link::after{content:""; position:absolute; left:0; bottom:-2px; height:2px; width:100%; background:linear-gradient(90deg,#7dd3fc,#f0abfc); transform:scaleX(0); transform-origin:right; transition:transform .3s var(--ease-out)}
+  .story-link:hover::after{transform:scaleX(1); transform-origin:left}
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out)}
+  .reveal.in{opacity:1; transform:none}
+  /* ============ AUTH ============ */
+  .auth-wrap{min-height:100vh; display:grid; place-items:center; padding:24px; position:relative; z-index:2}
+  .auth-card{
+    width:100%; max-width:460px;
+    background:linear-gradient(180deg,rgba(45,28,82,.85),rgba(28,18,56,.85));
+    border:1px solid var(--border-strong);
+    border-radius:20px; padding:32px;
+    box-shadow:0 0 0 1px rgba(56,189,248,.15), 0 40px 80px -20px rgba(196,181,253,.4), inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(14px);
+    animation: floatIn .6s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes floatIn{from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:none}}
+  .auth-card h1{font-size:28px; margin:0 0 4px; text-align:center}
+  .auth-card .sub{color:var(--muted); text-align:center; margin-bottom:24px; font-size:14px}
+  .tabs{display:flex; background:rgba(0,0,0,.35); border:1px solid var(--border); border-radius:12px; padding:4px; margin-bottom:20px}
+  .tab{flex:1; padding:10px; text-align:center; cursor:pointer; border-radius:8px; font-weight:600; font-size:14px; color:var(--muted); transition:.25s}
+  .tab.active{background:linear-gradient(135deg,#a5b4fc,#f0abfc); color:#fff; box-shadow:0 6px 20px -6px rgba(240,171,252,.5)}
+  .field{margin-bottom:14px}
+  .field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.08em}
+  .input, .textarea, select.input{
+    width:100%; padding:12px 14px; background:rgba(0,0,0,.4); border:1px solid var(--border);
+    color:var(--text); border-radius:10px; font:inherit; outline:none; transition:.2s;
+  }
+  .input:focus,.textarea:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(125,211,252,.26)}
+  .textarea{min-height:110px; resize:vertical}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 18px; border-radius:10px; border:1px solid transparent; font-weight:700; cursor:pointer;
+    font:inherit; font-weight:700; transition:transform .15s ease, box-shadow .25s ease, background .25s; text-decoration:none;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(135deg,#a5b4fc,#f0abfc); color:#fff; box-shadow:0 10px 30px -10px rgba(196,181,253,.55)}
+  .btn-primary:hover{box-shadow:0 16px 40px -10px rgba(240,171,252,.55)}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--border-strong)}
+  .btn-ghost:hover{background:rgba(196,181,253,.12); border-color:var(--cyan)}
+  .btn-block{width:100%}
+  .btn-sm{padding:8px 12px; font-size:13px}
+  .divider{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:12px; margin:18px 0}
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--border)}
+  .helper{font-size:13px; color:var(--muted); text-align:center; margin-top:14px}
+  .err{color:#fca5a5; font-size:13px; margin-top:8px; min-height:18px}
+  /* ============ APP SHELL ============ */
+  .app{display:none; min-height:100vh; position:relative; z-index:2}
+  .app.show{display:block; animation: fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0} to{opacity:1}}
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    background:linear-gradient(180deg,rgba(26,16,48,.85),rgba(26,16,48,.55));
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1200px; margin:0 auto; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; color:var(--text); text-decoration:none}
+  .brand .logo{
+    width:32px; height:32px; border-radius:8px;
+    background:conic-gradient(from 180deg, #7dd3fc, #c4b5fd, #f0abfc, #fdba74, #6ee7b7);
+    box-shadow:0 0 20px rgba(196,181,253,.5);
+    position:relative;
+  }
+  .brand .logo::after{content:""; position:absolute; inset:6px; border-radius:5px; background:#241a47}
+  .nav-links{display:flex; gap:6px; flex-wrap:wrap}
+  .nav-link{
+    padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600; color:var(--muted);
+    transition:.2s; border:1px solid transparent;
+  }
+  .nav-link:hover{color:var(--text); background:rgba(196,181,253,.12)}
+  .nav-link.active{color:#fff; background:linear-gradient(135deg,rgba(125,211,252,.32),rgba(196,181,253,.22)); border-color:var(--border-strong)}
+  .nav-right{display:flex; align-items:center; gap:10px}
+  .avatar{
+    width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#a5b4fc,#f0abfc);
+    display:grid; place-items:center; font-weight:800; color:#1a1030; cursor:pointer; overflow:hidden;
+    border:2px solid var(--border-strong);
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover}
+  .menu-toggle{display:none; background:transparent; border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:8px; cursor:pointer}
+  @media (max-width: 860px){
+    .nav-links{display:none; position:absolute; top:100%; left:0; right:0; background:rgba(26,16,48,.97); border-bottom:1px solid var(--border); padding:12px 16px; flex-direction:column}
+    .nav-links.open{display:flex}
+    .menu-toggle{display:inline-flex}
+  }
+  /* ============ SECTIONS ============ */
+  section.view{display:none; padding:36px 0 60px; animation:slideUp .5s cubic-bezier(.2,.8,.2,1)}
+  section.view.active{display:block}
+  @keyframes slideUp{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .eyebrow{display:inline-block; font-size:11px; letter-spacing:.25em; text-transform:uppercase; color:var(--cyan); padding:5px 10px; border:1px solid rgba(125,211,252,.4); border-radius:999px; margin-bottom:14px; background:rgba(196,181,253,.10)}
+  .section-title{font-size:36px; margin:0 0 8px; line-height:1.1}
+  .section-sub{color:var(--muted); margin:0 0 28px; max-width:640px}
+  /* ============ HERO / DASHBOARD ============ */
+  .hero{
+    display:grid; grid-template-columns: 1.3fr .8fr; gap:28px; align-items:center;
+    padding:30px; border-radius:24px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg, rgba(196,181,253,.12), rgba(99,102,241,.12));
+    border:1px solid var(--border-strong);
+    box-shadow:var(--shadow-card);
+  }
+  .hero::before{content:""; position:absolute; inset:-40%; background:conic-gradient(from 0deg, transparent, rgba(196,181,253,.12), transparent 30%, rgba(110,231,183,.12), transparent 60%); animation:spin 18s linear infinite; z-index:0}
+  @keyframes spin{to{transform:rotate(1turn)}}
+  .hero > *{position:relative; z-index:1}
+  .hero h1{font-size:44px; margin:6px 0 10px; line-height:1.05}
+  .hero p{color:#efe6ff; max-width:520px; margin:0 0 20px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .hero-art{
+    aspect-ratio:1/1; border-radius:24px; position:relative; overflow:hidden;
+    background:radial-gradient(circle at 30% 30%, #22d3ee, transparent 50%), radial-gradient(circle at 70% 70%, #c026d3, transparent 55%), #241a47;
+    border:1px solid var(--border-strong);
+    display:grid; place-items:center;
+  }
+  .hero-art .planet{
+    width:62%; aspect-ratio:1/1; border-radius:50%;
+    background: radial-gradient(circle at 30% 25%, #fff, #c4b5fd 25%, #7c3aed 60%, #1e1b4b 100%);
+    box-shadow: inset -20px -25px 60px rgba(0,0,0,.6), 0 0 60px rgba(196,181,253,.5);
+    animation: bob 6s ease-in-out infinite alternate;
+  }
+  @keyframes bob{from{transform:translateY(-6px)} to{transform:translateY(8px)}}
+  .hero-art .ring{position:absolute; inset:14%; border:2px dashed rgba(255,255,255,.18); border-radius:50%; animation:spin 30s linear infinite}
+  @media (max-width: 860px){.hero{grid-template-columns:1fr; padding:22px} .hero h1{font-size:32px} .hero-art{max-width:280px; margin:0 auto}}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px}
+  .stat{padding:16px; background:var(--panel); border:1px solid var(--border); border-radius:14px}
+  .stat .v{font-family:'Orbitron'; font-size:24px; color:#fff}
+  .stat .l{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.1em}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+  /* ============ CARDS / GRIDS ============ */
+  .grid{display:grid; gap:18px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:980px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--rad);
+    padding:20px; transition:.3s; box-shadow:var(--shadow-card);
+    position:relative; overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px); border-color:var(--border-strong); box-shadow:0 30px 60px -20px rgba(196,181,253,.38)}
+  .card .icon{width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(125,211,252,.26), rgba(99,102,241,.2)); border:1px solid var(--border); font-size:20px; margin-bottom:12px}
+  .card h3{margin:0 0 6px; font-size:18px}
+  .card p{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+  /* ============ SKILLS ============ */
+  .skill{padding:16px; border:1px solid var(--border); background:var(--panel); border-radius:12px}
+  .skill-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px}
+  .skill-head b{font-family:'Orbitron'; font-size:16px}
+  .skill-head span{color:var(--cyan); font-weight:700; font-size:14px}
+  .bar{height:8px; background:rgba(0,0,0,.4); border-radius:999px; overflow:hidden}
+  .bar > div{height:100%; background:linear-gradient(90deg,#7dd3fc,#c4b5fd,#f0abfc); border-radius:999px; width:0; transition:width 1.4s cubic-bezier(.2,.8,.2,1); box-shadow:0 0 12px rgba(240,171,252,.5)}
+  /* ============ VIDEOS ============ */
+  .video-card{padding:0; overflow:hidden}
+  .video-card .thumb{position:relative; aspect-ratio:16/9; background:#000}
+  .video-card iframe{width:100%; height:100%; border:0; display:block}
+  .video-card .meta{padding:14px 16px}
+  /* ============ PROFILE ============ */
+  .profile-grid{display:grid; grid-template-columns: 320px 1fr; gap:24px}
+  @media (max-width: 860px){.profile-grid{grid-template-columns:1fr}}
+  .profile-card{padding:24px; text-align:center}
+  .profile-avatar{
+    width:140px; height:140px; border-radius:50%; margin:0 auto 14px; overflow:hidden; position:relative;
+    background:linear-gradient(135deg,#a5b4fc,#f0abfc); display:grid; place-items:center;
+    border:3px solid var(--border-strong); box-shadow:0 0 30px rgba(196,181,253,.45);
+  }
+  .profile-avatar img{width:100%; height:100%; object-fit:cover}
+  .profile-avatar .initials{font-family:'Orbitron'; font-size:48px; color:#1a1030}
+  .upload-btn{position:relative; overflow:hidden; display:inline-block; cursor:pointer}
+  .upload-btn input{position:absolute; inset:0; opacity:0; cursor:pointer}
+  .info-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); font-size:14px}
+  .info-row:last-child{border-bottom:0}
+  .info-row span:first-child{color:var(--muted)}
+  .badge{display:inline-block; padding:4px 10px; background:rgba(125,211,252,.16); color:var(--cyan); border:1px solid rgba(125,211,252,.4); border-radius:999px; font-size:12px; margin:2px}
+  /* ============ STORY ============ */
+  .story-stage{padding:0; overflow:hidden}
+  .story-img{aspect-ratio:16/9; background:#000 center/cover no-repeat; position:relative; transition: background-image .8s ease}
+  .story-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85)); pointer-events:none}
+  .story-text{padding:22px}
+  .story-text h3{margin:0 0 8px}
+  .story-controls{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap}
+  .story-progress{height:4px; background:rgba(255,255,255,.1); border-radius:999px; overflow:hidden; margin-top:14px}
+  .story-progress > div{height:100%; background:linear-gradient(90deg,#a5b4fc,#6ee7b7); width:0; transition:width .25s linear}
+  .pages-dots{display:flex; gap:6px; margin-top:10px}
+  .pages-dots i{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.18); transition:.2s}
+  .pages-dots i.active{background:var(--cyan); width:22px; border-radius:4px}
+  /* ============ QUIZ ============ */
+  .quiz-card{padding:24px}
+  .quiz-meta{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:13px; color:var(--muted)}
+  .timer{font-family:'Orbitron'; color:var(--cyan); font-size:18px}
+  .timer.low{color:#fca5a5; animation:pulse .6s infinite alternate}
+  @keyframes pulse{from{opacity:.6} to{opacity:1}}
+  .q-text{font-size:20px; font-weight:600; margin:6px 0 18px}
+  .options{display:grid; gap:10px}
+  .opt{
+    padding:14px 16px; border:1px solid var(--border); border-radius:10px; background:rgba(0,0,0,.3);
+    cursor:pointer; transition:.2s; font-size:15px; display:flex; align-items:center; gap:10px;
+  }
+  .opt:hover{border-color:var(--cyan); background:rgba(196,181,253,.12)}
+  .opt.correct{border-color:var(--good); background:rgba(16,185,129,.18); color:#a7f3d0}
+  .opt.wrong{border-color:var(--bad); background:rgba(239,68,68,.16); color:#fecaca}
+  .opt .k{width:26px; height:26px; border-radius:6px; background:rgba(255,255,255,.08); display:grid; place-items:center; font-weight:700; font-size:13px; flex-shrink:0}
+  .quiz-result{text-align:center; padding:30px}
+  .quiz-result .score{font-family:'Orbitron'; font-size:64px; line-height:1}
+  .scorelist{margin-top:14px; max-height:200px; overflow:auto}
+  .scorelist .row{display:flex; justify-content:space-between; padding:8px 4px; border-bottom:1px dashed var(--border); font-size:14px}
+  /* ============ FRIENDS ============ */
+  .friend{padding:18px; text-align:center}
+  .friend-pic{
+    width:90px; height:90px; border-radius:50%; margin:0 auto 12px; display:grid; place-items:center;
+    font-family:'Orbitron'; font-size:28px; color:#1a1030; font-weight:800;
+    border:2px solid var(--border-strong);
+  }
+  .friend h3{margin:6px 0 2px; font-size:16px}
+  .friend .role{color:var(--cyan); font-size:12px; text-transform:uppercase; letter-spacing:.15em; margin-bottom:8px}
+  /* ============ CONTACT ============ */
+  .contact-grid{display:grid; grid-template-columns: 1fr 1fr; gap:24px}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+  .msg-list{max-height:420px; overflow:auto}
+  .msg{padding:14px; border:1px solid var(--border); border-radius:12px; background:rgba(0,0,0,.25); margin-bottom:10px}
+  .msg .who{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:6px}
+  .msg .who b{color:var(--cyan)}
+  .empty{padding:30px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:12px}
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:linear-gradient(135deg,#a5b4fc,#f0abfc); color:#fff; padding:12px 20px; border-radius:10px;
+    font-weight:600; font-size:14px; box-shadow:0 20px 50px -10px rgba(196,181,253,.5);
+    opacity:0; pointer-events:none; transition:.3s; z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  /* footer */
+  footer{padding:30px 24px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px}
+  a{color:var(--cyan)}
+
+  /* ============ EXTRA AESTHETIC ANIMATIONS ============ */
+  @keyframes floatSoft{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(.5deg)}}
+  @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes bloom{0%{transform:scale(.9); opacity:0; filter:blur(8px)}100%{transform:scale(1); opacity:1; filter:blur(0)}}
+  @keyframes drift{from{transform:translateX(-6px)} to{transform:translateX(6px)}}
+  @keyframes ripple{0%{box-shadow:0 0 0 0 rgba(240,171,252,.45)}100%{box-shadow:0 0 0 22px rgba(240,171,252,0)}}
+  .anim-bloom{animation:bloom .7s var(--ease-out) both}
+  .anim-float{animation:floatSoft 5s ease-in-out infinite}
+  .anim-drift{animation:drift 4s ease-in-out infinite alternate}
+  .neon{background-size:200% 200%; animation:gradientShift 8s ease-in-out infinite}
+  .btn-primary{position:relative; background-size:200% 200%; animation:gradientShift 6s ease infinite}
+  .btn-primary:hover{animation:ripple .9s ease-out, gradientShift 6s ease infinite}
+  .card{transition:transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s ease}
+  .card:hover .icon{transform:scale(1.1) rotate(-4deg); transition:transform .35s var(--ease-out)}
+  .nav-link{position:relative}
+  .nav-link::before{content:""; position:absolute; left:8px; right:8px; bottom:2px; height:2px; background:linear-gradient(90deg,#7dd3fc,#f0abfc); transform:scaleX(0); transform-origin:right; transition:transform .3s var(--ease-out)}
+  .nav-link:hover::before{transform:scaleX(1); transform-origin:left}
+  .stat{transition:transform .3s var(--ease-out), box-shadow .3s ease}
+  .stat:hover{transform:translateY(-4px) scale(1.02); box-shadow:0 18px 40px -18px rgba(240,171,252,.4)}
+  .hero-art .planet{animation: bob 6s ease-in-out infinite alternate, gradientShift 12s ease infinite}
+  .featured-video{position:relative; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden}
+  .featured-video video{width:100%; height:100%; display:block; object-fit:cover}
+  .story-img{transform-origin:center; animation:bloom .8s var(--ease-out) both}
+  .story-stage{transition:transform .4s var(--ease-out)}
+  .story-stage:hover{transform:translateY(-2px)}
+  .badge{transition:transform .2s ease, background .2s ease}
+  .badge:hover{transform:translateY(-2px); background:rgba(240,171,252,.18)}
+  /* page-load staggered cards */
+  section.view.active .reveal:nth-child(1){transition-delay:.05s}
+  section.view.active .reveal:nth-child(2){transition-delay:.1s}
+  section.view.active .reveal:nth-child(3){transition-delay:.15s}
+  section.view.active .reveal:nth-child(4){transition-delay:.2s}
+  section.view.active .reveal:nth-child(5){transition-delay:.25s}
+  section.view.active .reveal:nth-child(6){transition-delay:.3s}
+
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true">
+  <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+  <div class="bg-grid"></div>
+  <div class="orbs">
+    <i style="left:8%;  animation-duration:14s; animation-delay:0s"></i>
+    <i style="left:18%; animation-duration:18s; animation-delay:2s"></i>
+    <i style="left:28%; animation-duration:22s; animation-delay:5s; width:6px;height:6px"></i>
+    <i style="left:42%; animation-duration:16s; animation-delay:1s"></i>
+    <i style="left:55%; animation-duration:20s; animation-delay:6s; width:14px;height:14px"></i>
+    <i style="left:67%; animation-duration:24s; animation-delay:3s"></i>
+    <i style="left:78%; animation-duration:17s; animation-delay:7s"></i>
+    <i style="left:88%; animation-duration:21s; animation-delay:4s; width:8px;height:8px"></i>
+  </div>
+  <div class="shooting">
+    <i style="left:20%; top:-20px; animation-delay:1s"></i>
+    <i style="left:60%; top:10%;   animation-delay:4s"></i>
+    <i style="left:80%; top:-10px; animation-delay:8s"></i>
+  </div>
+  <div class="grain"></div>
+</div>
+<div class="stars"></div>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="auth" class="auth-wrap">
+  <div class="auth-card">
+    <h1 class="neon">IAN</h1>
+    <div class="sub">Educational portfolio · Login, register, or continue as guest</div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="login">Login</div>
+      <div class="tab" data-tab="register">Register</div>
+    </div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="field"><label>Email or Username</label><input class="input" id="loginId" required></div>
+      <div class="field"><label>Password</label><input class="input" type="password" id="loginPw" required></div>
+      <div class="err" id="loginErr"></div>
+      <button class="btn btn-primary btn-block" type="submit">🚀 Login</button>
+    </form>
+
+    <form id="regForm" style="display:none" autocomplete="off">
+      <div class="field"><label>Username</label><input class="input" id="regUser" required></div>
+      <div class="field"><label>Email</label><input class="input" type="email" id="regEmail" required></div>
+      <div class="field"><label>Full Name</label><input class="input" id="regName" required></div>
+      <div class="field"><label>Password</label><input class="input" type="password" id="regPw" required minlength="4"></div>
+      <div class="field"><label>Confirm Password</label><input class="input" type="password" id="regPw2" required minlength="4"></div>
+      <div class="err" id="regErr"></div>
+      <button class="btn btn-primary btn-block" type="submit">✨ Create account</button>
+    </form>
+
+    <div class="divider">or</div>
+    <button class="btn btn-ghost btn-block" id="guestBtn">👤 Continue as guest</button>
+    <div class="helper">Your data stays in this browser — no server required.</div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand story-link" href="#" data-go="home"><span class="logo"></span><span>ASTROBYTE</span></a>
+      <button class="menu-toggle" id="menuToggle">☰ Menu</button>
+      <div class="nav-links" id="navLinks">
+        <div class="nav-link active" data-go="home">Home</div>
+        <div class="nav-link" data-go="about">About</div>
+        <div class="nav-link" data-go="skills">Skills</div>
+        <div class="nav-link" data-go="videos">Videos</div>
+        <div class="nav-link" data-go="story">Story</div>
+        <div class="nav-link" data-go="quiz">Quiz</div>
+        <div class="nav-link" data-go="friends">Friends</div>
+        <div class="nav-link" data-go="contact">Contact</div>
+        <div class="nav-link" data-go="profile">Profile</div>
+      </div>
+      <div class="nav-right">
+        <div class="avatar" id="navAvatar" title="Profile" data-go="profile"></div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HOME -->
+    <section class="view active" data-view="home">
+      <div class="hero anim-fade-up">
+        <div>
+          <span class="eyebrow anim-fade">Web Development Student</span>
+          <h1>Hi, I'm <span class="neon" id="heroName">Christian Argie G. Arellano</span></h1>
+          <p>Welcome to my interactive educational portfolio — explore my skills, watch tutorials, read my story, take a security quiz, and meet my friends.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="about">👤 About me</button>
+            <button class="btn btn-ghost" data-go="quiz">🧠 Take the quiz</button>
+          </div>
+        </div>
+        <div class="hero-art"><div class="ring"></div><div class="planet"></div></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat hover-glow reveal"><div class="v" id="statQuizzes">0</div><div class="l">Quizzes taken</div></div>
+        <div class="stat hover-glow reveal"><div class="v" id="statBest">—</div><div class="l">Best score</div></div>
+        <div class="stat hover-glow reveal"><div class="v" id="statMessages">0</div><div class="l">Messages sent</div></div>
+        <div class="stat hover-glow reveal"><div class="v">3</div><div class="l">Active classes</div></div>
+      </div>
+
+      <h2 class="section-title anim-fade-up" style="margin-top:40px">Explore</h2>
+      <div class="grid grid-3">
+        <div class="card hover-lift reveal" data-go="story"><div class="icon">📖</div><h3>Short Story</h3><p>An auto-progressing illustrated story with ambient pacing.</p></div>
+        <div class="card hover-lift reveal" data-go="quiz"><div class="icon">🧠</div><h3>Security Quiz</h3><p>10 timed questions on internet security. Track your best.</p></div>
+        <div class="card hover-lift reveal" data-go="friends"><div class="icon">👥</div><h3>My Friends</h3><p>Meet the people I've shared the journey with.</p></div>
+        <div class="card hover-lift reveal" data-go="videos"><div class="icon">🎬</div><h3>Educational Videos</h3><p>Tutorials on HTML5, CSS, and modern web design.</p></div>
+        <div class="card hover-lift reveal" data-go="skills"><div class="icon">⚡</div><h3>Skills</h3><p>What I've been building and refining.</p></div>
+        <div class="card hover-lift reveal" data-go="contact"><div class="icon">📧</div><h3>Contact</h3><p>Send me a message — I'll get back to you.</p></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" data-view="about">
+      <span class="eyebrow anim-fade">About</span>
+      <h2 class="section-title anim-fade-up">Get to know me</h2>
+      <p class="section-sub">A web development student passionate about clean, accessible interfaces.</p>
+      <div class="grid grid-2">
+        <div class="card hover-lift reveal">
+          <h3>👤 Profile</h3>
+          <div class="info-row"><span>Name</span><span>Christian Argie G. Arellano</span></div>
+          <div class="info-row"><span>Nickname</span><span>Argie</span></div>
+          <div class="info-row"><span>Age</span><span>20</span></div>
+          <div class="info-row"><span>Location</span><span>Guimba, Nueva Ecija</span></div>
+          <p style="margin-top:14px; color:var(--muted)">I'm currently studying web development, focusing on responsive and accessible design with HTML, CSS, and JavaScript. This portfolio showcases my educational projects and growing skill set.</p>
+        </div>
+        <div class="card hover-lift reveal">
+          <h3>🎓 Classes this quarter</h3>
+          <div class="info-row"><span>IT204</span><span>System Analysis & Design</span></div>
+          <div class="info-row"><span>IT214</span><span>Web Development</span></div>
+          <div class="info-row"><span>IT213</span><span>Database Management 2</span></div>
+          <h3 style="margin-top:18px">🎯 Interests</h3>
+          <div>
+            <span class="badge">Frontend</span><span class="badge">UI Design</span><span class="badge">Accessibility</span>
+            <span class="badge">Animation</span><span class="badge">Open Source</span><span class="badge">Music</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="view" data-view="skills">
+      <span class="eyebrow anim-fade">Skills</span>
+      <h2 class="section-title anim-fade-up">Core capabilities</h2>
+      <p class="section-sub">Animated bars hydrate when you visit this section.</p>
+      <div class="grid grid-2" id="skillsGrid"></div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section class="view" data-view="videos">
+      <span class="eyebrow anim-fade">Educational videos</span>
+      <h2 class="section-title anim-fade-up">Learning resources</h2>
+      <p class="section-sub">A featured intro video plus embedded tutorials that helped me grow as a developer.</p>
+      <div class="card video-card hover-lift reveal anim-scale" style="margin-bottom:24px">
+        <div class="thumb featured-video">
+          <video id="featuredVideo" controls preload="metadata"
+            poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80"
+            playsinline>
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="meta">
+          <h3 style="margin:0 0 4px">▶ Featured · Welcome to ASTROBYTE</h3>
+          <p style="font-size:13px">A short intro video — click play to watch in-page (real, fully playable video).</p>
+        </div>
+      </div>
+      <div class="grid grid-3" id="videoGrid"></div>
+    </section>
+
+    <!-- STORY -->
+    <section class="view" data-view="story">
+      <span class="eyebrow anim-fade">Interactive</span>
+      <h2 class="section-title anim-fade-up">Short Story · The Tortoise and the Hare</h2>
+      <p class="section-sub">Auto-progresses every 12 seconds. Use controls to pause or jump.</p>
+      <div class="card story-stage">
+        <div class="story-img" id="storyImg"></div>
+        <div class="story-text">
+          <h3 id="storyTitle"></h3>
+          <p id="storyBody" style="color:#efe6ff; line-height:1.7"></p>
+          <div class="story-progress"><div id="storyBar"></div></div>
+          <div class="pages-dots" id="storyDots"></div>
+          <div class="story-controls">
+            <button class="btn btn-ghost btn-sm" id="storyPrev">◀ Previous</button>
+            <button class="btn btn-primary btn-sm" id="storyToggle">⏸ Pause</button>
+            <button class="btn btn-ghost btn-sm" id="storyNext">Next ▶</button>
+            <span style="margin-left:auto; color:var(--muted); font-size:13px" id="storyCount"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" data-view="quiz">
+      <span class="eyebrow anim-fade">Test yourself</span>
+      <h2 class="section-title anim-fade-up">Internet Security Quiz</h2>
+      <p class="section-sub">10 questions · 30 seconds each. Your score is saved to your profile.</p>
+      <div class="card quiz-card" id="quizBox"></div>
+      <div class="card hover-lift reveal" style="margin-top:18px">
+        <h3 style="margin:0 0 8px">📊 Past attempts</h3>
+        <div id="scoreList" class="scorelist"></div>
+      </div>
+    </section>
+
+    <!-- FRIENDS -->
+    <section class="view" data-view="friends">
+      <span class="eyebrow anim-fade">Squad</span>
+      <h2 class="section-title anim-fade-up">My Friends</h2>
+      <p class="section-sub">The people who made the journey better.</p>
+      <div class="grid grid-3" id="friendsGrid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="view" data-view="contact">
+      <span class="eyebrow anim-fade">Contact</span>
+      <h2 class="section-title anim-fade-up">Send me a message</h2>
+      <p class="section-sub">Real form — your messages are saved and shown below.</p>
+      <div class="contact-grid">
+        <div class="card hover-lift reveal">
+          <form id="contactForm">
+            <div class="field"><label>Your name</label><input class="input" id="cName" required></div>
+            <div class="field"><label>Your email</label><input class="input" type="email" id="cEmail" required></div>
+            <div class="field"><label>Subject</label><input class="input" id="cSubject" required></div>
+            <div class="field"><label>Message</label><textarea class="textarea" id="cMsg" required></textarea></div>
+            <button class="btn btn-primary btn-block" type="submit">📨 Send message</button>
+          </form>
+        </div>
+        <div class="card hover-lift reveal">
+          <h3 style="margin-top:0">Inbox</h3>
+          <div id="msgList" class="msg-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="view" data-view="profile">
+      <span class="eyebrow anim-fade">Profile</span>
+      <h2 class="section-title anim-fade-up">My account</h2>
+      <p class="section-sub">Update your details and profile photo. Everything saves automatically.</p>
+      <div class="profile-grid">
+        <div class="card profile-card">
+          <div class="profile-avatar" id="profileAvatar"></div>
+          <label class="btn btn-ghost btn-sm upload-btn">
+            📷 Change photo
+            <input type="file" accept="image/*" id="avatarInput">
+          </label>
+          <div style="margin-top:14px">
+            <div id="pfName" style="font-family:'Orbitron'; font-size:18px"></div>
+            <div id="pfEmail" style="color:var(--muted); font-size:13px; margin-top:4px"></div>
+          </div>
+          <div style="margin-top:18px; text-align:left">
+            <div class="info-row"><span>Quizzes</span><span id="pfQuiz">0</span></div>
+            <div class="info-row"><span>Best score</span><span id="pfBest">—</span></div>
+            <div class="info-row"><span>Messages</span><span id="pfMsgs">0</span></div>
+          </div>
+        </div>
+        <div class="card hover-lift reveal">
+          <form id="profileForm">
+            <div class="grid grid-2">
+              <div class="field"><label>Full Name</label><input class="input" id="pName" required></div>
+              <div class="field"><label>Username</label><input class="input" id="pUser" required></div>
+              <div class="field"><label>Email</label><input class="input" type="email" id="pEmail" required></div>
+              <div class="field"><label>Location</label><input class="input" id="pLoc"></div>
+            </div>
+            <div class="field"><label>Bio</label><textarea class="textarea" id="pBio" placeholder="Tell people about yourself…"></textarea></div>
+            <button class="btn btn-primary" type="submit">💾 Save changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> ASTROBYTE · Built with ♥ as a single self-contained HTML file.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+const STORE_KEY = 'astrobyte.v2';
+const defaults = {
+  user: null,            // {username,email,name,avatar,location,bio}
+  users: {},             // {username: {password, email, name}}
+  scores: [],            // [{score,total,date}]
+  messages: [],          // [{name,email,subject,msg,date}]
+};
+let state = load();
+function load(){ try{ return Object.assign({}, defaults, JSON.parse(localStorage.getItem(STORE_KEY)||'{}')); }catch{ return {...defaults} } }
+function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+const SKILLS = [
+  {name:'HTML5', level:92, note:'Semantic structure & accessibility'},
+  {name:'CSS3', level:88, note:'Animations, gradients, modern layouts'},
+  {name:'Flexbox & Grid', level:86, note:'Responsive layout systems'},
+  {name:'JavaScript', level:78, note:'DOM, fetch, modern ES6+'},
+  {name:'UI/UX Design', level:80, note:'Minimalist, accessible interfaces'},
+  {name:'Database (SQL)', level:70, note:'Schemas, queries, relationships'},
+];
+
+const VIDEOS = [
+  {title:'HTML Full Course (freeCodeCamp)', desc:'Beginner-friendly full HTML5 walkthrough.', id:'kUMe1FH4CHE'},
+  {title:'CSS Tutorial (freeCodeCamp)', desc:'Learn CSS in this complete course.', id:'OXGznpKZ_sA'},
+  {title:'Flexbox in 100 Seconds', desc:'Quick visual intro to CSS Flexbox.', id:'K74l26pE4YA'},
+  {title:'CSS Grid Crash Course', desc:'Master 2D layouts with CSS Grid.', id:'rg7Fvvl3taU'},
+  {title:'JavaScript Crash Course', desc:'Variables, functions, DOM and events.', id:'hdI2bqOjy3c'},
+  {title:'Web Design Tips (Kevin Powell)', desc:'Typography, color and visual hierarchy.', id:'qKiz9gdJdr8'},
+];
+
+const STORY = [
+  {title:'Chapter 1 · The Boast',
+   body:'Once upon a time in a sunlit meadow, a swift Hare loved to brag about his speed. "No one can outrun me!" he declared. A calm Tortoise smiled and said, "I will race you." All the animals laughed — but the race was on.',
+   img:'https://images.unsplash.com/photo-1452857297128-d9c29adba80b?auto=format&fit=crop&w=1600&q=80',
+   bg:'linear-gradient(135deg,rgba(40,28,76,.55),rgba(58,42,102,.35))'},
+  {title:'Chapter 2 · The Race Begins',
+   body:'At sunrise the fox waved the starting flag. The Hare bolted ahead in a blur of brown fur, vanishing past the wildflowers. The Tortoise simply began to walk — one steady, patient step at a time.',
+   img:'https://images.unsplash.com/photo-1591382386627-349b692688ff?auto=format&fit=crop&w=1600&q=80',
+   bg:'linear-gradient(135deg,rgba(45,28,82,.55),rgba(58,42,102,.35))'},
+  {title:'Chapter 3 · A Comfortable Nap',
+   body:'So far ahead was the Hare that he stopped under a leafy tree. "I have plenty of time," he yawned, and soon he was fast asleep, dreaming of the cheers that would greet his easy victory.',
+   img:'https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=1600&q=80',
+   bg:'linear-gradient(135deg,rgba(58,42,102,.55),rgba(80,52,128,.35))'},
+  {title:'Chapter 4 · Step by Step',
+   body:'Quietly, the Tortoise kept walking. Past the tree. Past the sleeping Hare. Past the river and the hill. He never hurried, but he never stopped — and the finish line drew slowly closer.',
+   img:'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1600&q=80',
+   bg:'linear-gradient(135deg,rgba(40,28,76,.55),rgba(70,48,118,.35))'},
+  {title:'Chapter 5 · The Lesson',
+   body:'The Hare awoke to cheers — but they were not for him. The Tortoise had crossed the finish line. "Slow and steady wins the race," smiled the old turtle. And from that day on, the Hare never boasted again.',
+   img:'https://images.unsplash.com/photo-1591389703635-e15a07b842d7?auto=format&fit=crop&w=1600&q=80',
+   bg:'linear-gradient(135deg,rgba(58,42,102,.55),rgba(90,60,140,.35))'},
+];
+
+const QUESTIONS = [
+  {q:'Which is the strongest password?',o:['12345678','password1','qwerty','7g!Pm2#zRq*Lx9'],a:3},
+  {q:'What does HTTPS provide that HTTP does not?',o:['Faster speed','Encryption in transit','Better SEO','Free hosting'],a:1},
+  {q:'A phishing email usually tries to…',o:['Sell you music','Trick you into revealing credentials','Update your OS','Improve battery life'],a:1},
+  {q:'2FA stands for…',o:['Two Factor Authentication','To Fix Authentication','Two Form Access','Trust Factor Auth'],a:0},
+  {q:'You should reuse passwords across sites…',o:['Always','Only for important sites','Never','For social media only'],a:2},
+  {q:'A safer way to store passwords is…',o:['Sticky note on monitor','Browser autofill only','A reputable password manager','In a text file on the desktop'],a:2},
+  {q:'Which Wi-Fi is safest to use for banking?',o:['Open café Wi-Fi','Trusted home network with WPA2/WPA3','Any Wi-Fi with no password','Public airport Wi-Fi'],a:1},
+  {q:'A suspicious link in a message should be…',o:['Clicked to check','Forwarded to friends','Verified or ignored','Saved as bookmark'],a:2},
+  {q:'Software updates are important because…',o:['They look pretty','They patch security flaws','They use battery','They cost money'],a:1},
+  {q:'A digital certificate proves…',o:['The site is fast','The site has cookies','The site identity is verified','The site has ads'],a:2},
+];
+
+const FRIENDS = [
+  {name:'Miguel', role:'Roadtrip buddy', note:'Knows every coffee shop in the city.', c:'#22d3ee'},
+  {name:'Tyrone', role:'Study partner', note:'Top of the design class — always.', c:'#c026d3'},
+  {name:'Venjo', role:'Crazy friend', note:'Backend wizard, terrible at puns.', c:'#fbbf24'},
+  {name:'JM', role:'Marilag look like', note:'Lo-fi producer & rooftop philosopher.', c:'#a78bfa'},
+  {name:'Logan', role:'Bestfriend', note:'a friend who is always cheerful when you are with him.', c:'#10b981'},
+  {name:'Joseph', role:'Childhood friend', note:'Has known me since were young.', c:'#f472b6'},
+];
+
+/* ============ AUTH ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const tabs = $$('.tab');
+tabs.forEach(t => t.addEventListener('click', ()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const k = t.dataset.tab;
+  $('#loginForm').style.display = k==='login'?'':'none';
+  $('#regForm').style.display = k==='register'?'':'none';
+}));
+
+$('#loginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const id = $('#loginId').value.trim();
+  const pw = $('#loginPw').value;
+  const u = state.users[id] || Object.values(state.users).find(x=>x.email===id);
+  if (!u) return $('#loginErr').textContent = 'No account found. Try registering.';
+  if (u.password !== pw) return $('#loginErr').textContent = 'Wrong password.';
+  state.user = {username:u.username, email:u.email, name:u.name, avatar:u.avatar||'', location:u.location||'Guimba Nueva Ecija', bio:u.bio||''};
+  save(); enterApp();
+});
+
+$('#regForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const username=$('#regUser').value.trim(), email=$('#regEmail').value.trim(), name=$('#regName').value.trim();
+  const pw=$('#regPw').value, pw2=$('#regPw2').value;
+  if (state.users[username]) return $('#regErr').textContent='Username already taken.';
+  if (pw !== pw2) return $('#regErr').textContent='Passwords do not match.';
+  state.users[username] = {username,email,name,password:pw,avatar:'',location:'Guimba Nueva Ecija',bio:''};
+  state.user = {username,email,name,avatar:'',location:'Guimba Nueva Ecija',bio:''};
+  save(); enterApp(); toast('Welcome, '+name.split(' ')[0]+'!');
+});
+
+$('#guestBtn').addEventListener('click', ()=>{
+  state.user = {username:'guest', email:'guest@astrobyte.app', name:'Guest Explorer', avatar:'', location:'Guimba Nueva Ecija', bio:'Exploring as a guest.'};
+  save(); enterApp();
+});
+
+$('#logoutBtn').addEventListener('click', ()=>{
+  state.user = null; save();
+  $('#app').classList.remove('show');
+  $('#auth').style.display = 'grid';
+});
+
+/* ============ APP NAV ============ */
+function enterApp(){
+  $('#auth').style.display='none';
+  $('#app').classList.add('show');
+  hydrate();
+  go('home');
+}
+$$('[data-go]').forEach(el => el.addEventListener('click', e=>{ e.preventDefault?.(); go(el.dataset.go) }));
+$('#menuToggle').addEventListener('click', ()=> $('#navLinks').classList.toggle('open'));
+
+function go(view){
+  $$('section.view').forEach(s => s.classList.toggle('active', s.dataset.view===view));
+  $$('.nav-link').forEach(n => n.classList.toggle('active', n.dataset.go===view));
+  $('#navLinks').classList.remove('open');
+  if (view==='skills') animateSkills();
+  if (view==='quiz') startQuiz();
+  if (view==='story') initStory();
+  if (view==='profile') hydrateProfile();
+  if (view==='contact') renderMessages();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============ HYDRATION ============ */
+function initials(n){return (n||'?').split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase()}
+function hydrate(){
+  const u = state.user;
+  $('#yr').textContent = new Date().getFullYear();
+  $('#heroName').textContent = u.name;
+  // nav avatar
+  const av = $('#navAvatar');
+  av.innerHTML = u.avatar ? `<img src="${u.avatar}">` : initials(u.name);
+  // stats
+  $('#statQuizzes').textContent = state.scores.length;
+  $('#statBest').textContent = state.scores.length ? Math.max(...state.scores.map(s=>s.score))+'/10' : '—';
+  $('#statMessages').textContent = state.messages.length;
+  // skills
+  const sg = $('#skillsGrid'); sg.innerHTML='';
+  SKILLS.forEach(s=>{
+    sg.insertAdjacentHTML('beforeend', `
+      <div class="skill">
+        <div class="skill-head"><b>${s.name}</b><span>${s.level}%</span></div>
+        <div class="bar"><div data-level="${s.level}"></div></div>
+        <p style="margin:10px 0 0; color:var(--muted); font-size:13px">${s.note}</p>
+      </div>`);
+  });
+  // videos
+  const vg = $('#videoGrid'); vg.innerHTML='';
+  VIDEOS.forEach(v=>{
+    vg.insertAdjacentHTML('beforeend', `
+      <div class="card video-card hover-lift reveal">
+        <div class="thumb"><iframe loading="lazy" src="https://www.youtube.com/embed/${v.id}?rel=0&modestbranding=1&playsinline=1" title="${v.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="meta"><h3 style="margin:0 0 4px">${v.title}</h3><p style="font-size:13px">${v.desc}</p><a class="btn btn-ghost btn-sm" style="margin-top:10px" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">▶ Open on YouTube</a></div>
+      </div>`);
+  });
+  // friends
+  const fg = $('#friendsGrid'); fg.innerHTML='';
+  FRIENDS.forEach(f=>{
+    fg.insertAdjacentHTML('beforeend', `
+      <div class="card friend">
+        <div class="friend-pic" style="background:linear-gradient(135deg, ${f.c}, #7c3aed)">${initials(f.name)}</div>
+        <h3>${f.name}</h3><div class="role">${f.role}</div>
+        <p style="margin:0; color:var(--muted); font-size:13px">${f.note}</p>
+      </div>`);
+  });
+  renderMessages();
+  renderScores();
+}
+function animateSkills(){
+  $$('#skillsGrid .bar > div').forEach(b=>{
+    b.style.width='0';
+    requestAnimationFrame(()=> setTimeout(()=> b.style.width = b.dataset.level + '%', 60));
+  });
+}
+
+/* ============ STORY ============ */
+let storyIdx=0, storyTimer=null, storyTick=null, storyElapsed=0, storyPaused=false;
+const STORY_MS = 12000;
+function initStory(){
+  const dots = $('#storyDots'); dots.innerHTML='';
+  STORY.forEach((_,i)=> dots.insertAdjacentHTML('beforeend', `<i data-i="${i}"></i>`));
+  $$('#storyDots i').forEach(d=> d.addEventListener('click', ()=> setStory(+d.dataset.i)));
+  setStory(0);
+}
+function setStory(i){
+  storyIdx = (i + STORY.length) % STORY.length;
+  const s = STORY[storyIdx];
+  $('#storyTitle').textContent = s.title;
+  $('#storyBody').textContent = s.body;
+  $('#storyImg').style.background = (s.bg ? s.bg + ',' : '') + 'url(\'' + s.img + '\') center/cover no-repeat';
+  $('#storyCount').textContent = `Page ${storyIdx+1} of ${STORY.length}`;
+  $$('#storyDots i').forEach((d,j)=> d.classList.toggle('active', j===storyIdx));
+  resetTimer();
+}
+function resetTimer(){
+  clearTimeout(storyTimer); clearInterval(storyTick);
+  storyElapsed=0; $('#storyBar').style.width='0%';
+  if (storyPaused) return;
+  storyTick = setInterval(()=>{
+    storyElapsed += 100;
+    $('#storyBar').style.width = (storyElapsed/STORY_MS*100) + '%';
+  }, 100);
+  storyTimer = setTimeout(()=> setStory(storyIdx+1), STORY_MS);
+}
+$('#storyPrev').addEventListener('click', ()=> setStory(storyIdx-1));
+$('#storyNext').addEventListener('click', ()=> setStory(storyIdx+1));
+$('#storyToggle').addEventListener('click', ()=>{ 
+  storyPaused = !storyPaused;
+  $('#storyToggle').textContent = storyPaused ? '▶ Play' : '⏸ Pause';
+  resetTimer();
+});
+
+/* ============ QUIZ ============ */
+let qIdx=0, qScore=0, qTimer=null, qLeft=30, qPicked=false;
+function startQuiz(){ qIdx=0; qScore=0; renderQ(); }
+function renderQ(){
+  qPicked=false; qLeft=30;
+  const box = $('#quizBox');
+  if (qIdx >= QUESTIONS.length){
+    state.scores.unshift({score:qScore, total:QUESTIONS.length, date:new Date().toLocaleString()});
+    state.scores = state.scores.slice(0,20); save();
+    const pct = Math.round(qScore/QUESTIONS.length*100);
+    let msg = pct>=80?'🚀 Stellar!': pct>=50?'👍 Solid effort!':'💪 Keep practising!';
+    box.innerHTML = `
+      <div class="quiz-result">
+        <div class="score neon">${qScore}/${QUESTIONS.length}</div>
+        <p style="color:var(--muted); margin:8px 0 18px">${msg} Your score is saved.</p>
+        <button class="btn btn-primary" id="quizAgain">🔁 Try again</button>
+      </div>`;
+    $('#quizAgain').addEventListener('click', startQuiz);
+    renderScores();
+    $('#statQuizzes').textContent = state.scores.length;
+    $('#statBest').textContent = Math.max(...state.scores.map(s=>s.score))+'/10';
+    return;
+  }
+  const Q = QUESTIONS[qIdx];
+  box.innerHTML = `
+    <div class="quiz-meta"><span>Question ${qIdx+1} / ${QUESTIONS.length}</span><span class="timer" id="qTimer">30s</span></div>
+    <div class="q-text">${Q.q}</div>
+    <div class="options">
+      ${Q.o.map((opt,i)=>`<div class="opt" data-i="${i}"><span class="k">${String.fromCharCode(65+i)}</span><span>${opt}</span></div>`).join('')}
+    </div>
+  `;
+  $$('#quizBox .opt').forEach(el => el.addEventListener('click', ()=> pick(+el.dataset.i)));
+  clearInterval(qTimer);
+  qTimer = setInterval(()=>{
+    qLeft--;
+    const t = $('#qTimer'); if (!t) return clearInterval(qTimer);
+    t.textContent = qLeft+'s';
+    t.classList.toggle('low', qLeft<=10);
+    if (qLeft<=0){ clearInterval(qTimer); pick(-1); }
+  }, 1000);
+}
+function pick(i){
+  if (qPicked) return; qPicked=true;
+  clearInterval(qTimer);
+  const Q = QUESTIONS[qIdx];
+  $$('#quizBox .opt').forEach((el,j)=>{
+    if (j===Q.a) el.classList.add('correct');
+    if (j===i && i!==Q.a) el.classList.add('wrong');
+  });
+  if (i===Q.a) qScore++;
+  setTimeout(()=>{ qIdx++; renderQ(); }, 900);
+}
+function renderScores(){
+  const list = $('#scoreList');
+  if (!state.scores.length) return list.innerHTML = `<div class="empty">No attempts yet — take the quiz!</div>`;
+  list.innerHTML = state.scores.map(s => `<div class="row"><span>${s.date}</span><b>${s.score}/${s.total}</b></div>`).join('');
+}
+
+/* ============ CONTACT ============ */
+$('#contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const m = {
+    name: $('#cName').value.trim(),
+    email: $('#cEmail').value.trim(),
+    subject: $('#cSubject').value.trim(),
+    msg: $('#cMsg').value.trim(),
+    date: new Date().toLocaleString()
+  };
+  state.messages.unshift(m); save();
+  e.target.reset();
+  renderMessages();
+  $('#statMessages').textContent = state.messages.length;
+  toast('Message sent! 🚀');
+});
+function renderMessages(){
+  const l = $('#msgList');
+  if (!state.messages.length) return l.innerHTML = `<div class="empty">No messages yet. Send one to get started.</div>`;
+  l.innerHTML = state.messages.map(m=>`
+    <div class="msg">
+      <div class="who"><b>${m.name}</b><span>${m.date}</span></div>
+      <div style="font-weight:600; margin-bottom:4px">${m.subject}</div>
+      <div style="color:var(--muted); font-size:14px">${m.msg}</div>
+      <div style="margin-top:6px; font-size:12px; color:var(--muted)">↩ ${m.email}</div>
+    </div>`).join('');
+}
+
+/* ============ PROFILE ============ */
+function hydrateProfile(){
+  const u = state.user;
+  const av = $('#profileAvatar');
+  av.innerHTML = u.avatar ? `<img src="${u.avatar}">` : `<span class="initials">${initials(u.name)}</span>`;
+  $('#pfName').textContent = u.name;
+  $('#pfEmail').textContent = u.email;
+  $('#pfQuiz').textContent = state.scores.length;
+  $('#pfBest').textContent = state.scores.length ? Math.max(...state.scores.map(s=>s.score))+'/10' : '—';
+  $('#pfMsgs').textContent = state.messages.length;
+  $('#pName').value = u.name; $('#pUser').value = u.username;
+  $('#pEmail').value = u.email; $('#pLoc').value = u.location||'';
+  $('#pBio').value = u.bio||'';
+}
+$('#avatarInput').addEventListener('change', e=>{
+  const f = e.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev =>{
+    state.user.avatar = ev.target.result;
+    if (state.users[state.user.username]) state.users[state.user.username].avatar = ev.target.result;
+    save(); hydrateProfile(); $('#navAvatar').innerHTML = `<img src="${ev.target.result}">`;
+    toast('Profile photo updated');
+  };
+  r.readAsDataURL(f);
+});
+$('#profileForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  Object.assign(state.user, {
+    name: $('#pName').value.trim(),
+    username: $('#pUser').value.trim(),
+    email: $('#pEmail').value.trim(),
+    location: $('#pLoc').value.trim(),
+    bio: $('#pBio').value.trim(),
+  });
+  if (state.users[state.user.username]) Object.assign(state.users[state.user.username], state.user);
+  save(); hydrate(); hydrateProfile(); toast('Profile saved ✓');
+});
+
+/* ============ TOAST ============ */
+let toastT=null;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=> el.classList.remove('show'), 2400);
+}
+
+/* ============ BOOT ============ */
+if (state.user) enterApp();
+
+/* ====== Scroll-reveal animations ====== */
+(function(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  const observe = ()=> document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+  observe();
+  document.addEventListener('click', ()=> setTimeout(observe, 60));
+  window.addEventListener('load', observe);
+})();
+</script>
+</body>
+</html>
